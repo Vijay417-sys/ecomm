@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "headphones",
+    "title": "Over-Ear Headphones",
+    "category": "Audio",
+    "price": 2499,
+    "stock": 24,
+    "description": "Padded black ear cups and a curved headband for long listening sessions.",
+    "featured": true
+  },
+  {
+    "slug": "watch",
+    "title": "White Round Smartwatch",
+    "category": "Accessories",
+    "price": 3299,
+    "stock": 18,
+    "description": "A clean round display with a soft white strap for everyday wear.",
+    "featured": false
+  },
+  {
+    "slug": "shoes",
+    "title": "Crimson Running Shoes",
+    "category": "Footwear",
+    "price": 2899,
+    "stock": 32,
+    "description": "Bright red lace-up runners with a contrasting white sole.",
+    "featured": false
+  },
+  {
+    "slug": "camera",
+    "title": "Camera Lens Kit",
+    "category": "Electronics",
+    "price": 14999,
+    "stock": 7,
+    "description": "A selection of camera lenses for portraits and everyday photography.",
+    "featured": false
+  },
+  {
+    "slug": "glasses",
+    "title": "Round Sunglasses",
+    "category": "Accessories",
+    "price": 799,
+    "stock": 35,
+    "description": "Dark round lenses with slender metal frames and curved temples.",
+    "featured": false
+  },
+  {
+    "slug": "chair",
+    "title": "Ivory Accent Chair",
+    "category": "Home",
+    "price": 4799,
+    "stock": 8,
+    "description": "A button-tufted ivory chair for a reading nook or bedroom.",
+    "featured": false
+  },
+  {
+    "slug": "lamp",
+    "title": "Graphite Reading Lamp",
+    "category": "Home",
+    "price": 1299,
+    "stock": 19,
+    "description": "A slim standing light with a downward-facing metal shade.",
+    "featured": false
+  },
+  {
+    "slug": "perfume",
+    "title": "Classic Eau de Parfum",
+    "category": "Beauty",
+    "price": 1999,
+    "stock": 16,
+    "description": "A floral fragrance in a clear rectangular glass bottle.",
+    "featured": true
+  },
+  {
+    "slug": "laptop",
+    "title": "Silver Notebook Laptop",
+    "category": "Electronics",
+    "price": 45999,
+    "stock": 6,
+    "description": "A compact silver laptop for study, office work and browsing.",
+    "featured": false
+  },
+  {
+    "slug": "keyboard",
+    "title": "Compact White Keyboard",
+    "category": "Electronics",
+    "price": 1699,
+    "stock": 26,
+    "description": "A low-profile keyboard with a compact layout for small desks.",
+    "featured": false
+  },
+  {
+    "slug": "mouse",
+    "title": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 699,
+    "stock": 40,
+    "description": "A contoured grey mouse with a central scroll wheel.",
+    "featured": false
+  },
+  {
+    "slug": "speaker",
+    "title": "Portable Bluetooth Speaker",
+    "category": "Audio",
+    "price": 2199,
+    "stock": 22,
+    "description": "A compact cylindrical speaker with a black mesh grille.",
+    "featured": false
+  },
+  {
+    "slug": "bag",
+    "title": "Scarlet Handbag",
+    "category": "Accessories",
+    "price": 1799,
+    "stock": 14,
+    "description": "A structured red handbag with a top handle and flap fastening.",
+    "featured": false
+  },
+  {
+    "slug": "sneakers",
+    "title": "Sandstone Sneakers",
+    "category": "Footwear",
+    "price": 2299,
+    "stock": 28,
+    "description": "Tan lace-up sneakers with dark trim and a cushioned collar.",
+    "featured": true
+  },
+  {
+    "slug": "mug",
+    "title": "White Ceramic Mug",
+    "category": "Home",
+    "price": 349,
+    "stock": 48,
+    "description": "A rounded ceramic cup with a wide handle for tea or coffee.",
+    "featured": false
+  },
+  {
+    "slug": "plant",
+    "title": "Mint Pot Succulent",
+    "category": "Home",
+    "price": 449,
+    "stock": 27,
+    "description": "A small green succulent in a mint planter for sunny windowsills.",
+    "featured": false
+  },
+  {
+    "slug": "clock",
+    "title": "Minimal Wall Clock",
+    "category": "Home",
+    "price": 899,
+    "stock": 23,
+    "description": "A white dial with large black numerals and a red second hand.",
+    "featured": false
+  },
+  {
+    "slug": "earbuds",
+    "title": "Midnight Wireless Earbuds",
+    "category": "Audio",
+    "price": 1499,
+    "stock": 30,
+    "description": "Compact in-ear buds with a matching pocket charging case.",
+    "featured": false
+  },
+  {
+    "slug": "phone",
+    "title": "Everyday Smartphone",
+    "category": "Electronics",
+    "price": 12999,
+    "stock": 12,
+    "description": "A pocket-sized touchscreen phone for calls, photos and messaging.",
+    "featured": false
+  },
+  {
+    "slug": "bottle",
+    "title": "Sage Water Bottle",
+    "category": "Home",
+    "price": 599,
+    "stock": 38,
+    "description": "A matte green reusable bottle with a matching screw cap.",
+    "featured": true
+  }
+]

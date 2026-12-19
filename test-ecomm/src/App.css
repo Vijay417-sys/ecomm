@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font: 16px/1.55 system-ui;
+  color: #172d39;
+  background: #f5f8f8;
+  overflow-wrap: anywhere;
+}
+main,
+.shop-home {
+  max-width: 1180px;
+  margin: auto;
+  padding: clamp(14px, 4vw, 48px);
+}
+.navbar-container,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.navbar-container {
+  background: white;
+  padding: 18px 5vw;
+  justify-content: center;
+  border-bottom: 1px solid #dae4e6;
+}
+a {
+  color: #066761;
+  font-weight: 650;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  border: 1px solid #c8d9dc;
+  border-radius: 8px;
+  padding: 9px;
+  max-width: 100%;
+  margin: 4px;
+}
+button {
+  cursor: pointer;
+  background: #11635e;
+  color: white;
+  border: 0;
+  padding: 10px 16px;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.banner {
+  text-align: center;
+  background: #fff0c7;
+  padding: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 16px;
+}
+article,
+section.panel {
+  background: white;
+  border: 1px solid #dfebec;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 12px 0;
+  min-width: 0;
+}
+img {
+  width: 100%;
+  max-width: 340px;
+  height: 180px;
+  object-fit: contain;
+}
+.toast {
+  position: fixed;
+  right: 12px;
+  bottom: 15px;
+  background: #17324a;
+  z-index: 10;
+}
+.admin-content {
+  width: 100%;
+  min-width: 0;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  background: white;
+  border-collapse: collapse;
+}
+td,
+th {
+  padding: 12px;
+  border-bottom: 1px solid #dce5ed;
+}
+label {
+  display: inline-grid;
+  margin: 5px;
+}
+input[type="number"] {
+  width: 125px;
+}
+h1 {
+  line-height: 1.16;
+}
+progress {
+  accent-color: #117f75;
+}
+@media (min-width: 900px) {
+  body .admin-layout {
+    display: grid;
+    grid-template-columns: 215px 1fr;
+  }
+  body .admin-sidebar {
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 20px;
+    padding-top: 32px;
+  }
+}
+
+.grid article > a > img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f6f7f8;
+  border-radius: 10px;
+}

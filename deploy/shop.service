@@ -1,0 +1,15 @@
+[Unit]
+Description=Everyday Finds
+After=network-online.target mysql.service
+[Service]
+User=shop
+WorkingDirectory=/opt/shop
+EnvironmentFile=/etc/shop.env
+ExecStart=/usr/bin/java -Xmx512m -jar /opt/shop/shop.jar
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/shop
+[Install]
+WantedBy=multi-user.target

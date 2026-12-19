@@ -1,0 +1,6 @@
+{$API_HOST} {
+  request_body {
+    max_size 3MB
+  }
+  reverse_proxy /api/* 127.0.0.1:5050
+}

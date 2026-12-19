@@ -1,0 +1,81 @@
+.card-conatiner {
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    padding: 50px;
+
+    .card {
+      position: relative; /* Newly added */
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 2px solid black;
+      width: 350px;
+      height: auto;
+      border-radius: 30px;
+      min-height: 450px;
+      padding: 20px;
+      box-sizing: border-box;
+
+      .description {
+        width: 90%;
+        font-size: 13px;
+        line-height: 20px;
+        color: rgb(18, 30, 34);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .heart-icon {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 24px;
+        color: black;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      a {
+        color: blue;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        margin-top: auto;
+        margin-bottom: 15px;
+      }
+
+      h1 {
+        font-size: 14px;
+        text-align: center;
+        font-family: "Courier New", Courier, monospace;
+      }
+      img {
+        width: 200px;
+        height: 200px;
+        border-radius: 20px;
+        object-fit: contain;
+        padding: 10px;
+      }
+      h3 {
+        font-size: 10px;
+        text-align: center;
+        font-family:
+          "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+      }
+
+      button {
+        width: 90%;
+        height: 50px;
+        border-radius: 30px;
+        background-color: yellow;
+        font-size: 20px;
+        font-family: "Times New Roman", Times, serif;
+      }
+    }
+  }
+}

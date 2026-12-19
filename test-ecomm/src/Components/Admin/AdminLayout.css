@@ -1,0 +1,85 @@
+body {
+  margin: 0;
+}
+
+.admin-layout {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+/* Top Navbar */
+
+.admin-sidebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 15px 30px;
+  background-color: #1e293b;
+  color: white;
+}
+
+/* Admin Panel Heading */
+
+.admin-sidebar h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+/* Navigation Links */
+
+.admin-sidebar nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.admin-sidebar a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.admin-sidebar a:hover,
+.admin-sidebar a.active {
+  color: #60a5fa;
+}
+
+/* Sign Out Button */
+
+.admin-sidebar button {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.admin-sidebar button:hover {
+  background-color: #b91c1c;
+}
+
+/* Dashboard Content */
+
+.admin-main,
+.admin-content {
+  padding: 25px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .admin-sidebar nav {
+    justify-content: center;
+    gap: 15px;
+  }
+}

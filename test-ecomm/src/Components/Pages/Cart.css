@@ -1,0 +1,234 @@
+/* Cart Container */
+.cart-conatainer {
+  width: 92%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", sans-serif;
+  box-sizing: border-box;
+  animation: cartFadeIn 0.6s ease;
+}
+
+/* Cart Heading */
+.cart-conatainer h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1e293b;
+  text-transform: capitalize;
+  margin: 0 0 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Table Container */
+.cart-conatainer .table {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Table */
+.cart-conatainer table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+/* Table Header */
+.cart-conatainer th {
+  background: linear-gradient(135deg, #0f172a, #334155);
+  color: #ffffff;
+  padding: 20px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Table Data */
+.cart-conatainer td {
+  padding: 20px 15px;
+  font-size: 15px;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+/* Alternate Row Colors */
+.cart-conatainer tr:nth-child(even) td {
+  background-color: #f8fafc;
+}
+
+/* Row Hover Effect */
+.cart-conatainer tr td {
+  transition: background-color 0.3s ease;
+}
+
+.cart-conatainer tr:hover td {
+  background-color: #eff6ff;
+}
+
+/* Product ID */
+.cart-conatainer td:first-child {
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* Product Title */
+.cart-conatainer td:nth-child(2) {
+  max-width: 300px;
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1e293b;
+}
+
+/* Product Image */
+.cart-conatainer td img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.cart-conatainer td img:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Category */
+.cart-conatainer td:nth-child(4) {
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+/* Price */
+.cart-conatainer td:nth-child(5) {
+  font-size: 18px;
+  font-weight: 700;
+  color: #059669;
+  white-space: nowrap;
+}
+
+/* Delete Column */
+.cart-conatainer td:last-child {
+  cursor: pointer;
+}
+
+/* Delete Icon */
+.cart-conatainer .fa-trash-can {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+  color: #ef4444;
+  background: #fee2e2;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Delete Hover Animation */
+.cart-conatainer td:last-child:hover .fa-trash-can {
+  background: #ef4444;
+  color: #ffffff;
+  transform: translateY(-3px) rotate(-8deg);
+  box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3);
+}
+
+.cart-conatainer .fa-trash-can:active {
+  transform: scale(0.9);
+}
+
+/* Remove Last Row Border */
+.cart-conatainer tr:last-child td {
+  border-bottom: none;
+}
+
+/* Custom Scrollbar */
+.cart-conatainer .table::-webkit-scrollbar {
+  height: 7px;
+}
+
+.cart-conatainer .table::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.cart-conatainer .table::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+}
+
+/* Page Loading Animation */
+@keyframes cartFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet Responsive */
+@media (max-width: 768px) {
+  .cart-conatainer {
+    width: 95%;
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .cart-conatainer h1 {
+    font-size: 24px;
+  }
+
+  .cart-conatainer td,
+  .cart-conatainer th {
+    padding: 12px;
+  }
+
+  .cart-conatainer td img {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .cart-conatainer {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .cart-conatainer h1 {
+    font-size: 20px;
+  }
+
+  .cart-conatainer td {
+    font-size: 13px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cart-conatainer,
+  .cart-conatainer * {
+    animation: none;
+    transition: none;
+  }
+}
