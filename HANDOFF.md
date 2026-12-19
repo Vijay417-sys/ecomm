@@ -4,21 +4,48 @@ The local QA run used a disposable MySQL 8.4 database, Java 21, Node 24 and Chro
 
 ## Run locally
 
-1. Provision a fresh empty MySQL database and dedicated local account with DDL rights for development. In the backend process environment set DB_URL (for example jdbc:mysql://localhost:3306/ecommerce_db), DB_USER, DB_PASSWORD, JWT_SECRET_BASE64 (generate privately with openssl rand -base64 32), SPRING_PROFILES_ACTIVE=test, FRONTEND_URL=http://localhost:5173. Set UPLOAD_DIR to a persistent writable directory or use the default uploads directory. Do not commit environment files.
-2. From the project root run `mvn -f ecomm-backend/pom.xml spring-boot:run`. Check http://localhost:5050/api/health. Development uses JPA schema update. The catalog starts empty.
+1. Create a fresh MySQL database and a dedicated local user with schema update rights. The default database is `ecommerce_db`. Configure the backend using one of the methods below.
+2. Start Spring Boot and check http://localhost:5050/api/health. Development uses JPA schema update. Set `UPLOAD_DIR` to change the default `uploads` directory.
 3. Run `npm ci --prefix test-ecomm` then `npm --prefix test-ecomm run dev`. Open http://localhost:5173. The Vite proxy uses port 5050 unless API_PROXY overrides it. For a separate hosted API set VITE_API_URL to the HTTPS origin without /api or a trailing slash. This is public build configuration.
 4. Register a user. A database administrator should verify the account owner's identity and ID out of band. In a restricted MySQL session promote only that verified account using a parameterized update equivalent to `UPDATE users SET role='ADMIN', session_version=session_version+1 WHERE id=? AND email=? AND role='USER'`. Verify exactly one changed row. Sign in at /admin/login. Create an active category and product with stock and an image. A featured product appears on the home page. Use a different regular account to test checkout.
 5. For reset mail configure SMTP_HOST, SMTP_PORT, SMTP_USERNAME, SMTP_PASSWORD, SMTP_AUTH, SMTP_STARTTLS and SMTP_FROM. Default local mail target is port 1025. JWTs expire in 15 minutes. Session storage survives a reload within the same tab.
 
+### Keep credentials local
+
+Use [the backend template](ecomm-backend/.env.example) as a list of variable names. Leave its credential fields empty in Git. Set `DB_USER`, `DB_PASSWORD` and `JWT_SECRET_BASE64` privately. Generate the JWT value once per environment with `openssl rand -base64 32`. Keep it stable across restarts.
+
+**Spring Tool Suite (STS)** users can set these under **Run Configurations → Spring Boot App → Environment** and start the app there. STS can store these values in plain text in the workspace. Keep the launch configuration local. Never upload the workspace folder as a ZIP.
+
+**Bash** users can create a private copy once from the project root.
+
+```bash
+test -e ecomm-backend/.env || install -m 600 ecomm-backend/.env.example ecomm-backend/.env
+```
+
+Edit only `ecomm-backend/.env` locally. Keep the values quoted for Bash. This app does not automatically read a dotenv file. Run the following from the project root each time you start the backend. Only source a file you trust. The subshell limits these variables to the backend session.
+
+```bash
+(
+  set -ea
+  source ecomm-backend/.env
+  : "${DB_USER:?Missing DB_USER}" "${DB_PASSWORD:?Missing DB_PASSWORD}" "${JWT_SECRET_BASE64:?Missing JWT_SECRET_BASE64}"
+  mvn -f ecomm-backend/pom.xml spring-boot:run
+)
+```
+
+For deployment, provide credentials through the backend host's secret store or the restricted `/etc/shop.env` used by [shop.service](deploy/shop.service). Keep passwords, signing keys and webhook secrets out of React, Vite and the frontend build environment. Treat every `VITE_*` value as public.
+
+Before committing, run `git status --short` and `git diff --cached --name-only`. Check that `git ls-files -- .metadata '*.launch' '*.zip' '.env' '*/.env' '*.pem' '*.key'` prints nothing. Ignore rules do not remove files from earlier commits. If a real credential was shared, revoke or rotate it at the provider and update the backend.
+
 ### Razorpay
 
-Set RAZORPAY_TEST_KEY_ID, RAZORPAY_TEST_KEY_SECRET and RAZORPAY_TEST_WEBHOOK_SECRET privately in the backend process. Checkout stays unavailable until all three are set. Never use a VITE_ prefix for secrets. Configure automatic capture and a test webhook to https://YOUR_API_HOST/api/payments/webhook for payment.captured, order.paid, payment.failed, refund.processed and refund.failed. A local-only server cannot receive hosted callbacks. Use a controlled HTTPS staging endpoint.
+Set `RAZORPAY_KEY_ID` (a Test Mode ID starting with `rzp_test_`), `RAZORPAY_KEY_SECRET` and a separate `RAZORPAY_WEBHOOK_SECRET` in the backend. Checkout needs all three. The browser receives the key ID for Checkout. The two secrets stay on the server. Configure automatic capture and a test webhook to https://YOUR_API_HOST/api/payments/webhook for payment.captured, order.paid, payment.failed, refund.processed and refund.failed. A local-only server cannot receive hosted callbacks. Use a controlled HTTPS staging endpoint.
 
 The test profile charges 100 paise per unit regardless of regular price. Coupons are disabled there. For ordinary pricing, a valid discount is capped at its maximum and leaves at least ₹1 payable. Pending orders reserve coupon usage until cancelled. The browser sends item identifiers and quantity. The server snapshots titles, SKUs, quantities, delivery address and prices. Replayed checkout requests with the same requestId resolve to the same order. The backend checks HMAC-SHA256 over its gateway order ID and the supplied payment ID, then fetches the payment. Webhooks are verified over the original bytes. A captured INR payment must match the expected order and amount. Order locking and the recorded payment ID prevent repeat deductions. Stock is checked at checkout and capture. A late capture without stock or after cancellation needs an admin refund. Cancel or complete the return before initiating a full refund. Reconcile timeouts and failed refunds in the gateway dashboard before any further attempt.
 
 Hosted acceptance remains open. Verify success, decline, dismissal, retry, delayed and repeated webhooks, incorrect signatures, concurrent last-unit sales and a full refund in the test dashboard. Compare payment IDs, order history and inventory. See [Checkout](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/) and [webhook verification](https://razorpay.com/docs/webhooks/validate-test/).
 
-Production pricing uses stored regular prices. Real payments require merchant activation, KYC, approved methods, separate production database and JWT secret, profiles prod,live, ALLOW_LIVE=true and the three matching RAZORPAY_LIVE_ variables. Do not enable these for the two-day simulation. No real payment was tested.
+This integration supports Test Mode only. The `prod` and `live` profiles disable Razorpay. Do not supply live credentials.
 
 ## Changes and data model
 
@@ -60,7 +87,7 @@ erDiagram
 - `mvn -f ecomm-backend/pom.xml package` passed two JUnit tests with H2, including registration, login, admin denial, catalog creation, cart stock rejection, order calculations, duplicate order submission and captured event replay, cancellation, coupon rules and positive and negative signature checks. The HTTP workflow mocks the gateway. HMAC checks run separately.
 - `npm --prefix test-ecomm run lint` and `npm --prefix test-ecomm run build` passed.
 - JavaScript Playwright passed one combined Chromium journey using MySQL and a test-only simulated gateway. It exercises admin sign-in, category and product creation, PNG upload, buyer registration and login, unauthorized admin redirect, mobile search, image load, wishlist, cart updates, address creation, dismissal and retry, signed callback, confirmation, order history, processing, disabling a customer and loading reports. It checks page errors, error responses, console errors and mobile catalog overflow.
-- To reproduce, use an empty disposable database, the local environment above with SPRING_PROFILES_ACTIVE=test,browser, FRONTEND_URL=http://127.0.0.1:15175, QA_PASSWORD (random, at least eight characters), RAZORPAY_TEST_KEY_ID=rzp_test_fixture and two random disposable test secrets. Use no merchant credentials. Start `mvn -f ecomm-backend/pom.xml spring-boot:test-run -Dspring-boot.run.arguments=--server.port=15052`. Wait for /api/health. Run `API_PROXY=http://127.0.0.1:15052 npm --prefix test-ecomm run dev -- --host 127.0.0.1 --port 15175 --strictPort`. Install the Playwright Chromium browser if needed. In the browser test process supply only QA_PASSWORD and the same disposable RAZORPAY_TEST_KEY_SECRET. Run `npm --prefix test-ecomm run e2e`. This fixture creates an administrator in the disposable database. Never deploy test classes or reuse this database.
+- To reproduce, use an empty disposable database, the local environment above with SPRING_PROFILES_ACTIVE=test,browser, FRONTEND_URL=http://127.0.0.1:15175, QA_PASSWORD (random, at least eight characters), RAZORPAY_KEY_ID=rzp_test_fixture and random disposable values for RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET. Use no merchant credentials. Start `mvn -f ecomm-backend/pom.xml spring-boot:test-run -Dspring-boot.run.arguments=--server.port=15052`. Wait for /api/health. Run `API_PROXY=http://127.0.0.1:15052 npm --prefix test-ecomm run dev -- --host 127.0.0.1 --port 15175 --strictPort`. Install the Playwright Chromium browser if needed. In the browser test process supply only QA_PASSWORD and the same disposable RAZORPAY_KEY_SECRET. Run `npm --prefix test-ecomm run e2e`. This fixture creates an administrator in the disposable database. Never deploy test classes or reuse this database.
 - The generated baseline was imported on isolated MySQL and the production profile started with schema validation and test pricing off. The original database, SMTP, hosted gateway, AWS, full CRUD combinations, role changes, return/refund cycle and concurrency under load remain unverified. No full security audit was conducted.
 
 ## AWS staging and rollback

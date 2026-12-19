@@ -1,1 +1,37 @@
+# Local IDE state can contain launch environment variables.
 /.metadata/
+.vscode/
+.idea/
+*.launch
+/.github/modernize/
+
+# Local configuration, credentials and private keys
+.env
+.env.*
+*.env
+*.env.*
+*.local.properties
+application-local.properties
+application-local.yml
+application-local.yaml
+secrets.properties
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.aws/
+
+# Archives and local copies can bypass source-file ignore rules.
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.bak
+*.log
+*.sql.gz
+*.dump
+*.jar
