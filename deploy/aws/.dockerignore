@@ -1,0 +1,5 @@
+*
+!Dockerfile
+!schema.sql
+!init-db.sh
+!.dockerignore
