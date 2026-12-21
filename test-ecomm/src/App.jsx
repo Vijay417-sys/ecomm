@@ -19,6 +19,9 @@ import Manage from "./Components/Admin/Manage";
 import { useNavigate } from "react-router";
 import "./App.css";
 import { send1 } from "./shop";
+
+const appBase = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+
 function Session() {
   const navigate = useNavigate();
   const [auth, updateAuth] = useState(null),
@@ -200,7 +203,7 @@ function Session() {
 }
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={appBase}>
       <Session />
     </BrowserRouter>
   );
