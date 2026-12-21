@@ -2,6 +2,23 @@ import React, { createContext, useEffect, useState } from "react";
 import axios from "axios";
 export const send1 = createContext(null);
 axios.defaults.baseURL = import.meta.env.VITE_API_URL || "";
+axios.interceptors.response.use(
+  (response) => {
+    const contentType = response.headers["content-type"] || "";
+
+    if (
+      response.config.url?.startsWith("/api/") &&
+      contentType.includes("text/html")
+    ) {
+      return Promise.reject(
+        new Error("Backend API unavailable")
+      );
+    }
+
+    return response;
+  },
+  (error) => Promise.reject(error)
+);
 axios.interceptors.request.use((c) => {
   const token = sessionStorage.accessToken;
   if (token && !c.headers.Authorization && !c.url.startsWith("/api/auth/"))

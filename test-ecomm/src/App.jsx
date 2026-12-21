@@ -121,7 +121,9 @@ function Session() {
     );
   const price = (p) =>
     catalog?.test ? "₹1 test · regular ₹" + p.price : "₹" + p.price;
-  const length = cart?.items.reduce((n, i) => n + i.quantity, 0) || 0;
+  const length = Array.isArray(cart?.items)
+    ? cart.items.reduce((n, i) => n + i.quantity, 0)
+    : 0;
   return (
     <send1.Provider
       value={{
