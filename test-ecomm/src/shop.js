@@ -25,8 +25,16 @@ axios.interceptors.request.use((c) => {
     c.headers.Authorization = "Bearer " + token;
   return c;
 });
-export const imageUrl = (url) =>
-  url?.startsWith("/api/") ? axios.defaults.baseURL + url : url;
+export function imageUrl(value) {
+  if (!value) return "";
+  if (value.startsWith("http")) return value;
+
+  const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+  const path = value.startsWith("/") ? value : `/${value}`;
+
+  // Catalog images use /images/ and Spring Boot uploads use /api/images/.
+  return `${base}${path}`;
+}
 export function useData(path) {
   const { version } = React.useContext(send1);
   const [result, set] = useState({});
