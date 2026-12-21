@@ -32,7 +32,6 @@ export function imageUrl(value) {
   const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
   const path = value.startsWith("/") ? value : `/${value}`;
 
-  // Catalog images use /images/ and Spring Boot uploads use /api/images/.
   return `${base}${path}`;
 }
 export function useData(path) {
