@@ -62,6 +62,10 @@ function Session() {
     axios
       .get("/api/categories")
       .then((r) => {
+        if (!Array.isArray(r.data?.items)) {
+          throw new Error("Invalid catalog response");
+        }
+
         if (active) setCatalog(r.data);
       })
       .catch(() => notify("Catalog unavailable"));
