@@ -19,6 +19,9 @@ import Manage from "./Components/Admin/Manage";
 import { useNavigate } from "react-router";
 import "./App.css";
 import { send1 } from "./shop";
+
+const appBase = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+
 function Session() {
   const navigate = useNavigate();
   const [auth, updateAuth] = useState(null),
@@ -62,6 +65,10 @@ function Session() {
     axios
       .get("/api/categories")
       .then((r) => {
+        if (!Array.isArray(r.data?.items)) {
+          throw new Error("Invalid catalog response");
+        }
+
         if (active) setCatalog(r.data);
       })
       .catch(() => notify("Catalog unavailable"));
@@ -117,7 +124,9 @@ function Session() {
     );
   const price = (p) =>
     catalog?.test ? "₹1 test · regular ₹" + p.price : "₹" + p.price;
-  const length = cart?.items.reduce((n, i) => n + i.quantity, 0) || 0;
+  const length = Array.isArray(cart?.items)
+    ? cart.items.reduce((n, i) => n + i.quantity, 0)
+    : 0;
   return (
     <send1.Provider
       value={{
@@ -194,7 +203,7 @@ function Session() {
 }
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={appBase}>
       <Session />
     </BrowserRouter>
   );

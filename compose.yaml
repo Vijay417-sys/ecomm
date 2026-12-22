@@ -1,0 +1,67 @@
+name: everydayfinds-local
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ecomm-mysql-local
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LOCAL_DB_ROOT_PASSWORD:?required}
+      MYSQL_DATABASE: ecommerce_db
+      MYSQL_USER: ecommerce_app
+      MYSQL_PASSWORD: ${LOCAL_DB_PASSWORD:?required}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+    networks:
+      - ecomm-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  backend:
+    image: ecomm-backend:1.0
+    pull_policy: never
+    container_name: ecomm-backend-local
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:15050:5050"
+
+    environment:
+      SERVER_PORT: "5050"
+      SERVER_ADDRESS: "0.0.0.0"
+
+      DB_URL: jdbc:mysql://mysql:3306/ecommerce_db
+      DB_USER: ecommerce_app
+      DB_PASSWORD: ${LOCAL_DB_PASSWORD:?required}
+
+      JWT_SECRET_BASE64: ${LOCAL_JWT_SECRET:?required}
+
+      FRONTEND_URL: http://localhost:5173
+      UPLOAD_DIR: /app/uploads
+
+      SPRING_PROFILES_ACTIVE: test
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+    volumes:
+      - product_images:/app/uploads
+
+    networks:
+      - ecomm-network
+
+volumes:
+  mysql_data:
+  product_images:
+
+networks:
+  ecomm-network:
+    driver: bridge

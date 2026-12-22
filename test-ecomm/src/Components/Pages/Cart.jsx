@@ -23,23 +23,23 @@ export default function Cart({ checkout }) {
         <Link to="/product">Your cart is empty. Browse products</Link>
       ) : (
         <>
-          {data.items.map(({ product: p, quantity: q }) => (
-            <article className="row" key={p.id}>
+          {data.items.map(({ product, quantity: q }) => (
+            <article className="row" key={product.id}>
               <img
                 style={{ width: 72, height: 72 }}
-                src={imageUrl(p.image)}
-                alt=""
+                src={imageUrl(product.image)}
+                alt={product.title}
               />
-              {p.title} · {price(p)} × {q}
+              {product.title} · {price(product)} × {q}
               {!checkout && (
                 <>
                   {[-1, 1].map((i) => (
                     <button
                       key={i}
-                      disabled={busy || q + i < 1 || q + i > p.stock}
+                      disabled={busy || q + i < 1 || q + i > product.stock}
                       onClick={() =>
                         run(() =>
-                          axios.put("/api/cart/items/" + p.id, {
+                          axios.put("/api/cart/items/" + product.id, {
                             quantity: q + i,
                           }),
                         )
@@ -51,7 +51,7 @@ export default function Cart({ checkout }) {
                   <button
                     disabled={busy}
                     onClick={() =>
-                      run(() => axios.delete("/api/cart/items/" + p.id))
+                      run(() => axios.delete("/api/cart/items/" + product.id))
                     }
                   >
                     Remove

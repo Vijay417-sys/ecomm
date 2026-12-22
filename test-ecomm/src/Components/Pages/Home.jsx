@@ -11,7 +11,7 @@ export default function Home() {
       <h1>Explore the collection</h1>
       <Search />
       <div className="row">
-        {catalog?.items.map((c) => (
+        {catalog?.items?.map((c) => (
           <Link
             key={c.id}
             to={"/product?category=" + encodeURIComponent(c.name)}

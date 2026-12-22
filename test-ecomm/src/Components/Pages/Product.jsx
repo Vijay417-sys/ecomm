@@ -8,7 +8,13 @@ export function Results({ query, limit, exclude }) {
   const page = Number(params.get("page") || 0);
   if (!data)
     return <p role="status">{error ? "Products unavailable" : "Loading…"}</p>;
-  const items = data.items.filter((p) => p.id !== exclude).slice(0, limit);
+  if (!Array.isArray(data?.items)) {
+    return <p role="status">Products unavailable</p>;
+  }
+
+  const items = data.items
+    .filter((p) => p.id !== exclude)
+    .slice(0, limit);
   return (
     <>
       {items.length ? <Card items={items} /> : <p>No matching items.</p>}
@@ -38,7 +44,7 @@ export function Search() {
     <form
       action="/product"
       className="row"
-      key={params.toString() + catalog?.items.length}
+      key={params.toString() + catalog?.items?.length}
     >
       <input
         placeholder="Search products"
@@ -47,7 +53,7 @@ export function Search() {
       />
       <select name="category" defaultValue={params.get("category") || ""}>
         <option value="">All categories</option>
-        {catalog?.items.map((c) => (
+        {catalog?.items?.map((c) => (
           <option key={c.id}>{c.name}</option>
         ))}
       </select>
